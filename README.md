@@ -92,20 +92,17 @@ The plugin registers the following Logfare models:
 
 - `logfare/auto` - Auto-select best available model
 - `logfare/glm-5.3-flash` - GLM-5.3 Flash
+- `logfare/deepseek-v4.1-flash` - DeepSeek v4.1 Flash
 - `logfare/deepseek-v3.2` - DeepSeek v3.2
-- `logfare/kimi-k2.5` - Kimi K2.5
-- `logfare/grok-4.6` - Grok 4.6
-- `logfare/qwen-3.8-max` - Qwen 3.8 Max
-- `logfare/nova-3` - Nova 3
-- `logfare/lucid-origin` - Lucid Origin
-- `logfare/glm-5` - GLM-5
-- `logfare/deepseek-v4-flash-0731` - DeepSeek v4 Flash
-- `logfare/kimi-k2.6` - Kimi K2.6
+- `logfare/minimax-m3.1-flash` - MiniMax M3.1 Flash
+- `logfare/kimi-k3.1-pro` - Kimi K3.1 Pro
+- `logfare/tencent/hy4-flash` - Tencent HY4 Flash
+- `logfare/8ball` - 8-Ball
 
 ## Technical Details
 
 - **Provider ID**: `logfare`
-- **Base URL**: `https://api.logfare.ai/v1`
+- **Base URL**: `https://logfare.ai/v1`
 - **Authentication**: Bearer token via `LOGFARE_API_KEY`
 - **API Type**: OpenAI-compatible (Chat Completions, Messages, Responses)
 
