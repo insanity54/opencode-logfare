@@ -1,18 +1,26 @@
 {
   "name": "opencode-logfare",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "dependencies": {
     "@opencode/plugin": "^2.4.3",
     "@opencode/schema": "^2.4.3"
   },
   "description": "Adds Logfare integration to OpenCode - free access to frontier models",
-  "keywords": ["opencode", "plugin", "logfare", "llm", "ai"],
-  "author": "",
+  "keywords": [
+    "opencode",
+    "plugin",
+    "logfare",
+    "llm",
+    "ai"
+  ],
+  "author": "Chris Grimmett (insanity54)",
   "license": "MIT",
   "repository": {
     "type": "git",
