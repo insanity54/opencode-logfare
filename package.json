@@ -1,0 +1,21 @@
+{
+  "name": "opencode-logfare",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": ["src"],
+  "dependencies": {
+    "@opencode/plugin": "^2.4.3",
+    "@opencode/schema": "^2.4.3"
+  },
+  "description": "Adds Logfare integration to OpenCode - free access to frontier models",
+  "keywords": ["opencode", "plugin", "logfare", "llm", "ai"],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:insanity54/opencode-logfare.git"
+  }
+}

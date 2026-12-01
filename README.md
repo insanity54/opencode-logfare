@@ -1,36 +1,51 @@
 # OpenCode Logfare Plugin
 
-A plugin that adds Logfare integration to OpenCode, providing free access to frontier models through the Logfare API.
+A plugin that adds [Logfare](https://logfare.ai) integration to OpenCode, providing free access to frontier models through the Logfare API.
 
 ## Features
 
 - Adds Logfare as a model provider in OpenCode
-- Includes support for 24+ free models including:
-  - GLM-5.3 Flash
-  - DeepSeek v3.2
-  - Kimi K2.5
-  - Grok 4.6
-  - Qwen 3.8 Max
-  - Nova 3
-  - Lucid Origin
-  - And more...
+- Registers a curated set of free Logfare models
+- Uses OpenAI-compatible API format for seamless integration
 
 ## Installation
 
-### Method 1: Local Development (Recommended)
+### From GitHub (Recommended for local development)
 
-Clone this repository and set up the plugin:
+Clone this repository into your OpenCode plugins directory and reference it in your `opencode.json`:
 
-```bash
-git clone git@github.com:insanity54/opencode-logfare.git
-cd opencode-logfare
-# The plugin is already in .opencode/plugins/logfare-plugin/
+```json
+{
+  "plugins": [
+    "./"
+  ]
+}
 ```
 
-### Method 2: Install as npm package
+Or add the plugin to your OpenCode configuration:
+
+```json
+{
+  "plugins": [
+    "github:insanity54/opencode-logfare"
+  ]
+}
+```
+
+### As an npm package
 
 ```bash
-npm install opencode-logfare-plugin
+npm install opencode-logfare
+```
+
+Then add to your `opencode.json`:
+
+```json
+{
+  "plugins": [
+    "opencode-logfare"
+  ]
+}
 ```
 
 ## Configuration
@@ -43,13 +58,13 @@ npm install opencode-logfare-plugin
 
 ### 2. Set the API key
 
-Add to your environment or OpenCode config:
+Add the environment variable:
 
 ```bash
 export LOGFARE_API_KEY="your-api-key-here"
 ```
 
-Or in `opencode.json`:
+Or configure via OpenCode's provider settings:
 
 ```json
 {
@@ -61,19 +76,9 @@ Or in `opencode.json`:
 }
 ```
 
-### 3. Enable the plugin
+### 3. Set the model
 
-The plugin loads automatically when placed in `.opencode/plugins/`. To ensure it's loaded, add to your `opencode.json`:
-
-```json
-{
-  "plugins": ["logfare"]
-}
-```
-
-## Usage
-
-Once configured, you can use Logfare models in OpenCode just like any other provider:
+Use any registered Logfare model:
 
 ```json
 {
@@ -81,27 +86,28 @@ Once configured, you can use Logfare models in OpenCode just like any other prov
 }
 ```
 
-### Available Models
+## Available Models
 
-- `glm-5.3-flash` - Fast, capable model
-- `deepseek-v3.2` - DeepSeek v3.2
-- `kimi-k2.5` - Kimi K2.5
-- `grok-4.6` - Grok 4.6
-- `qwen-3.8-max` - Qwen 3.8 Max
-- `nova-3` - Nova 3
-- `lucid-origin` - Lucid Origin
-- `glm-5` - GLM-5
-- `deepseek-v4-flash-0731` - DeepSeek v4 Flash
-- `kimi-k2.6` - Kimi K2.6
-- `auto` - Auto-select best available model
+The plugin registers the following Logfare models:
 
-## API Information
+- `logfare/auto` - Auto-select best available model
+- `logfare/glm-5.3-flash` - GLM-5.3 Flash
+- `logfare/deepseek-v3.2` - DeepSeek v3.2
+- `logfare/kimi-k2.5` - Kimi K2.5
+- `logfare/grok-4.6` - Grok 4.6
+- `logfare/qwen-3.8-max` - Qwen 3.8 Max
+- `logfare/nova-3` - Nova 3
+- `logfare/lucid-origin` - Lucid Origin
+- `logfare/glm-5` - GLM-5
+- `logfare/deepseek-v4-flash-0731` - DeepSeek v4 Flash
+- `logfare/kimi-k2.6` - Kimi K2.6
 
-Logfare provides:
+## Technical Details
+
+- **Provider ID**: `logfare`
 - **Base URL**: `https://api.logfare.ai/v1`
-- **Authentication**: Bearer token
-- **Compatible with**: OpenAI API format
-- **Pricing**: Free tier with logging (see [Logfare.ai](https://logfare.ai) for details)
+- **Authentication**: Bearer token via `LOGFARE_API_KEY`
+- **API Type**: OpenAI-compatible (Chat Completions, Messages, Responses)
 
 ## Development
 
@@ -109,12 +115,10 @@ Logfare provides:
 
 ```
 .
-├── .opencode/
-│   └── plugins/
-│       └── logfare-plugin/
-│           ├── package.json
-│           └── src/
-│               └── index.ts
+├── opencode.json
+├── package.json
+├── src/
+│   └── index.ts
 └── README.md
 ```
 
@@ -131,10 +135,9 @@ MIT
 
 ## Support
 
-For issues related to:
-- **Logfare API**: Visit [Logfare.ai](https://logfare.ai) or contact support@logfare.ai
-- **This plugin**: Open an issue on [GitHub](https://github.com/insanity54/opencode-logfare)
+- **Logfare API**: [logfare.ai](https://logfare.ai) or support@logfare.ai
+- **This plugin**: [GitHub Issues](https://github.com/insanity54/opencode-logfare/issues)
 
 ## Privacy Notice
 
-Logfare logs all requests for quality improvement. See [Logfare Privacy Policy](https://logfare.ai/privacy) for details. You can opt out at any time.
+Logfare logs all requests for quality improvement. See the [Logfare Privacy Policy](https://logfare.ai/privacy) for details. You can opt out at any time.
